@@ -1,0 +1,195 @@
+/* A real product surface inside the atmospheric marketing page. Deliberately opaque. */
+#workflow-panel.app-window{
+  --text:#253047;--muted:#657086;--faint:#788397;--line:#e3e7ee;
+  --tone-a:#5168c8;--tone-b:#238263;--tone-c:#8c632b;
+  --tone-a-rgb:81,104,200;--tone-b-rgb:35,130,99;--tone-c-rgb:140,99,43;
+  --demo-tone:#5168c8;--demo-tone-rgb:81,104,200;
+  background:#fff;color:#253047;border:1px solid #cfd5df;border-radius:14px;
+  box-shadow:0 28px 65px #0003,0 4px 12px #0001;backdrop-filter:none;-webkit-backdrop-filter:none;
+  font-family:var(--font);overflow:hidden;
+}
+#workflow-panel.app-window:before{display:none}
+#workflow-panel.app-window[data-system="1"]{--demo-tone:#238263;--demo-tone-rgb:35,130,99}
+#workflow-panel.app-window[data-system="2"]{--demo-tone:#5168c8;--demo-tone-rgb:81,104,200}
+#workflow-panel.app-window :is(button,a):focus-visible{outline:2px solid #5168c8;outline-offset:3px}
+#workflow-panel.app-window .app-titlebar{background:#fafbfc;min-height:57px;padding:11px 17px;border-bottom:1px solid #dfe4ec;color:#626c7d;font:10px var(--font);gap:10px}
+#workflow-panel.app-window .app-workspace{display:flex;gap:9px;min-width:0;white-space:nowrap}
+#workflow-panel.app-window .app-workspace>svg{width:21px;height:21px;stroke:#344365;margin:0}
+#workflow-panel.app-window .app-workspace strong{font-size:13px;color:#283249;letter-spacing:-.035em;font-weight:600}
+#workflow-panel.app-window .app-divider{color:#c4cad4;margin:0 3px;font-size:16px}
+#workflow-panel.app-window #demo-system-label{font-size:9px;font-weight:500;letter-spacing:.02em;color:#68738a;overflow:hidden;text-overflow:ellipsis}
+#workflow-panel.app-window .demo-controls{display:flex;gap:6px;flex-shrink:0}
+#workflow-panel.app-window .app-preview-badge{font-size:9px;color:#70798a;border:1px solid #dce1e9;background:#f2f4f7;padding:5px 8px;border-radius:5px;margin-right:6px;white-space:nowrap}
+#workflow-panel.app-window .demo-controls button{width:29px;height:29px;min-width:29px;border:1px solid #dce1e9;background:#fff;color:#626e83;border-radius:6px;font-size:15px;box-shadow:0 1px 2px #22304c08}
+#workflow-panel.app-window .demo-controls button:hover{background:#edf0f7;color:#283e78}
+#workflow-panel.app-window .app-body{display:grid;grid-template-columns:58px minmax(0,1fr);min-width:0;background:#fff}
+#workflow-panel.app-window .app-rail{display:flex;flex-direction:column;align-items:center;gap:11px;background:#f5f6f9;border-right:1px solid #e0e5ed;padding:17px 6px 13px}
+.app-workspace-icon{display:grid;place-items:center;height:29px;width:29px;background:#273650;border-radius:8px;color:#fff;font-weight:600;font-size:14px;box-shadow:0 2px 4px #26334c15;margin-bottom:12px}
+#workflow-panel.app-window .app-rail button{width:44px;min-height:46px;padding:8px 2px;display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;border:1px solid transparent;border-radius:7px;background:transparent;color:#758095;transition:background .2s,color .2s,border-color .2s}
+#workflow-panel.app-window .app-rail button>svg{width:17px;height:17px;stroke-width:1.5}
+#workflow-panel.app-window .app-rail button>span{font-size:7px;font-weight:500}
+#workflow-panel.app-window .app-rail button:hover{background:#e9edf4;color:#3c4e71}
+#workflow-panel.app-window .app-rail button.selected{background:#e6ebfc;color:#4c60b6;border-color:#d8e0fa}
+.app-rail-avatar{margin-top:auto;display:grid;place-items:center;width:25px;height:25px;border:1px solid #d8dee9;background:#fff;border-radius:50%;font:8px var(--mono);color:#6a768c}
+#workflow-panel.app-window .app-main{min-width:0;background:#fff}
+#workflow-panel.app-window .app-viewbar{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:53px;border-bottom:1px solid #e8ebf0;padding:12px 21px;background:#fff}
+#workflow-panel.app-window .app-viewbar>div{display:flex;align-items:center;gap:10px}
+#app-view-name{font-size:13px;font-weight:600;letter-spacing:-.015em;color:#27334b}
+#workflow-panel.app-window .app-view-count{font-size:9px;color:#7a8597}
+.app-automation-badge{display:flex;align-items:center;gap:5px;font-size:8px;color:#28785b;white-space:nowrap}
+.app-automation-badge>i{height:5px;width:5px;background:#34966f;border-radius:50%}
+#workflow-panel.app-window .demo-stage{height:465px;background:#fff}
+#workflow-panel.app-window .demo-scene{padding:21px 24px;background:#fff}
+#workflow-panel.app-window .scene-heading{gap:10px;margin:0 0 23px;min-height:15px}
+#workflow-panel.app-window .scene-eyebrow{font:10px var(--font);color:#707b8e;letter-spacing:0;line-height:1.5}
+.app-path-divider{color:#c0c7d2;margin:0 6px}
+#workflow-panel.app-window .scene-app{color:#6e7990;background:#f3f5f8;border:1px solid #e4e8f0;border-radius:4px;padding:4px 6px;font:8px var(--font);white-space:nowrap}
+#workflow-panel.app-window .conversation-card{max-width:none}
+#workflow-panel.app-window .conversation-contact{padding-bottom:17px;margin-bottom:20px;border-bottom:1px solid #edf0f5;gap:10px}
+#workflow-panel.app-window .avatar{background:#e9eef8;border:1px solid #dae2ef;color:#4e6385;width:31px;height:31px;font:9px var(--font);font-weight:500}
+#workflow-panel.app-window .conversation-contact strong{font-size:12px;color:#253148;font-weight:600}
+#workflow-panel.app-window .conversation-contact>div>span{color:#7b8596;font-size:9px}
+#workflow-panel.app-window .contact-time{font:8px var(--font);color:#9199a8}
+#workflow-panel.app-window .chat-bubble{font-size:12px;line-height:1.6;padding:13px 15px;width:fit-content;max-width:min(88%,400px);border:1px solid #e4e8f0;box-shadow:none;letter-spacing:0;color:#344056}
+#workflow-panel.app-window .incoming{background:#f2f4f8;border-radius:4px 12px 12px 12px;margin-bottom:16px}
+#workflow-panel.app-window .outgoing{background:#edf1ff;border-color:#dce3fb;border-radius:12px 4px 12px 12px}
+#workflow-panel.app-window .ai-signature{color:#5066bc;font:9px var(--font);font-weight:500;letter-spacing:0;margin-bottom:9px;gap:6px}
+#workflow-panel.app-window .ai-signature>svg{width:14px;height:14px}
+#workflow-panel.app-window .chat-bubble>small{font:8px var(--font);color:#8993a5;margin-top:9px}
+#workflow-panel.app-window .chat-bubble>small>span{color:#697ec4}
+#workflow-panel.app-window .conversation-outcome{background:#f0f8f3;border:1px solid #d8eadf;border-radius:8px;padding:12px;margin-top:22px;box-shadow:none}
+#workflow-panel.app-window .outcome-check{background:#dff0e6;border:1px solid #c7e2d3;color:#2c805b;width:25px;height:25px;font-size:13px}
+#workflow-panel.app-window .conversation-outcome strong{color:#32664e;font-size:10px;font-weight:500}
+#workflow-panel.app-window .conversation-outcome>div>span{color:#749182;font-size:8px}
+#workflow-panel.app-window .conversation-outcome>svg{color:#428768}
+#workflow-panel.app-window .scene-caption{font-size:8px;color:#8b95a6;margin-top:20px}
+#workflow-panel.app-window .scene-caption .status-dot{background:#639d83;box-shadow:none}
+#workflow-panel.app-window .reactivation-table{max-width:none;background:#fff;border:1px solid #e0e5ed;border-radius:8px;font-size:11px;box-shadow:0 1px 3px #27334d05}
+#workflow-panel.app-window .reactivation-table>div{grid-template-columns:1.25fr 1fr .7fr;padding:12px 14px;border-bottom:1px solid #e8ecf2;gap:9px;color:#3b475c}
+#workflow-panel.app-window .reactivation-table>div:last-child{border-bottom:0}
+#workflow-panel.app-window .reactivation-table .crm-table-head{background:#f6f7f9;color:#8891a0;font:8px var(--font);font-weight:500;padding:12px 14px}
+#workflow-panel.app-window .reactivation-table>div>span:nth-child(2){font-size:10px;color:#818c9f}
+#workflow-panel.app-window .reactivation-table .avatar{height:24px;width:24px;font-size:8px}
+#workflow-panel.app-window .crm-status{background:#f3f4f7;border:1px solid #e1e5eb;color:#848d9c;border-radius:5px;font-size:8px;padding:4px 7px}
+#workflow-panel.app-window .status-changing em{color:#2c845f}
+#workflow-panel.app-window:is([data-phase="2"],[data-phase="3"]) .status-changing{background:#eaf7ee;border-color:#cfe9d8}
+#workflow-panel.app-window .reactivation-message{background:#f7f9fe;border:1px solid #dce3f0;box-shadow:none;border-radius:9px;max-width:94%;margin-top:22px;padding:16px}
+#workflow-panel.app-window .reactivation-message p{color:#45516a;font-size:11px;line-height:1.65}
+#workflow-panel.app-window .reactivation-message .ai-signature{font-size:9px;margin-bottom:10px}
+.app-message-recipient{margin-left:auto;font-size:8px;color:#8993a5;font-weight:400}
+#workflow-panel.app-window .message-sent{font-size:8px;color:#8a94a7;margin-top:12px}
+#workflow-panel.app-window .message-sent>span{color:#687dc5}
+#workflow-panel.app-window .reconnect-reply{font-size:10px;line-height:1.5;color:#527362;margin-top:19px;gap:9px}
+#workflow-panel.app-window .reconnect-reply>.avatar{width:25px;height:25px;font-size:8px;background:#eaf3ee;color:#5d806e;border-color:#dbe8df}
+#workflow-panel.app-window .answer-search{padding:15px;border:1px solid #d9dfea;background:#fff;border-radius:8px;font-size:11px;color:#45536b;box-shadow:0 2px 5px #27334c05;margin-bottom:21px}
+#workflow-panel.app-window .answer-search>svg{color:#697bcd;width:15px;height:15px}
+#workflow-panel.app-window .answer-search>span:last-child{color:#a0a9b8}
+#workflow-panel.app-window .answer-card{border:1px solid #e2e7ef;border-radius:9px;padding:0 19px 19px;background:#fff;box-shadow:0 2px 5px #27334c04}
+.answer-view-tabs{display:flex;gap:20px;border-bottom:1px solid #e7ebf1;margin:0 -19px 20px;padding:0 19px;color:#8a94a5;font-size:10px}
+.answer-view-tabs>span{padding:13px 0}
+.answer-view-tabs>span:first-child{color:#4c60b5;border-bottom:2px solid #697bc7}
+.answer-view-tabs b{font-size:8px;font-weight:400;border:1px solid #e2e6ed;border-radius:4px;padding:1px 4px;margin-left:3px}
+#workflow-panel.app-window .answer-card .ai-signature{font-size:9px}
+#workflow-panel.app-window .answer-card>p{color:#526079;font-size:12px;line-height:1.85;margin:0 0 21px}
+#workflow-panel.app-window .answer-skeleton{display:none}
+#workflow-panel.app-window .citation-card{padding:13px;background:#f7f9fc;border:1px solid #dfe5f0;border-radius:7px;gap:11px}
+#workflow-panel.app-window .citation-mark{background:#fff;border:1px solid #e0e5ee;color:#5a6baf;width:32px;height:32px;border-radius:6px}
+#workflow-panel.app-window .citation-card strong{color:#4c5c79;font-weight:500;font-size:11px}
+#workflow-panel.app-window .citation-card>div>span{font-size:9px;color:#939daf}
+#workflow-panel.app-window .citation-card>span:last-child{color:#7b89bd}
+#workflow-panel.app-window .aeo-process{font-size:8px;color:#8c97a9;gap:11px;margin-top:22px}
+#workflow-panel.app-window .aeo-process i{color:#91a0bf}
+#workflow-panel.app-window .demo-prompt{background:#fafbfe;border:1px solid #dce3ef;border-radius:7px;margin:0 21px 17px;padding:13px 12px;min-height:45px;box-shadow:0 1px 2px #24314a04}
+#workflow-panel.app-window .prompt-icon{color:#6679c5}
+#workflow-panel.app-window #demo-prompt-text{font-size:11px;color:#64718b}
+#workflow-panel.app-window .prompt-cursor{background:#6679c5}
+#workflow-panel.app-window .prompt-run{font:7px var(--font);font-weight:500;color:#8d97a9}
+#workflow-panel.app-window .prompt-run i{background:#7e90ca}
+#workflow-panel.app-window .demo-timeline{background:#e9edf3;margin:0 21px}
+#workflow-panel.app-window .demo-timeline-fill{background:#8c9bce}
+#workflow-panel.app-window .demo-bottom{font:7px var(--mono);letter-spacing:.01em;color:#99a2b2;padding:13px 21px 15px;background:#fff}
+#workflow-panel.app-window #demo-status{color:#6b7ea8}
+@media(min-width:1500px){
+  #workflow-panel.app-window .app-body{grid-template-columns:65px minmax(0,1fr)}
+  #workflow-panel.app-window .demo-scene{padding:25px 30px}
+  #workflow-panel.app-window .demo-stage{height:480px}
+  #workflow-panel.app-window .chat-bubble{font-size:13px;padding:15px 17px}
+  #workflow-panel.app-window .conversation-contact strong{font-size:13px}
+  #workflow-panel.app-window .reactivation-table{font-size:12px}
+  #workflow-panel.app-window .reactivation-message p{font-size:12px}
+  #workflow-panel.app-window .answer-card>p{font-size:13px}
+  #workflow-panel.app-window .scene-eyebrow{font-size:11px}
+}
+@media(max-width:1050px){
+  #workflow-panel.app-window .app-preview-badge{display:none}
+  #workflow-panel.app-window .app-titlebar{padding:11px 12px}
+  #workflow-panel.app-window .app-body{grid-template-columns:46px minmax(0,1fr)}
+  #workflow-panel.app-window .app-rail{padding:15px 3px 12px}
+  #workflow-panel.app-window .app-rail button{width:36px}
+  #workflow-panel.app-window .app-rail button>span{font-size:6px}
+  #workflow-panel.app-window .app-viewbar{padding:12px 15px}
+  #workflow-panel.app-window .app-view-count{display:none}
+  #workflow-panel.app-window .demo-scene{padding:20px 15px}
+  #workflow-panel.app-window .demo-stage{height:485px}
+  #workflow-panel.app-window .chat-bubble{font-size:11px;max-width:94%;padding:12px}
+  #workflow-panel.app-window .scene-eyebrow{font-size:9px}
+  #workflow-panel.app-window .scene-app{font-size:7px}
+  #workflow-panel.app-window .contact-time{font-size:7px}
+  #workflow-panel.app-window .reactivation-table>div{padding:11px 8px;font-size:9px;gap:5px}
+  #workflow-panel.app-window .reactivation-table .crm-table-head{font-size:7px;padding:11px 8px}
+  #workflow-panel.app-window .reactivation-table>div>span:nth-child(2){font-size:8px}
+  #workflow-panel.app-window .reactivation-table .avatar{height:20px;width:20px;font-size:6px}
+  #workflow-panel.app-window .crm-status{font-size:7px;padding:4px 5px}
+  #workflow-panel.app-window .status-changing em{inset:4px 5px}
+  #workflow-panel.app-window .reactivation-message{padding:12px;max-width:100%}
+  #workflow-panel.app-window .reactivation-message p{font-size:10px}
+  #workflow-panel.app-window .ai-signature{font-size:8px}
+  #workflow-panel.app-window .answer-card{padding:0 13px 14px}
+  #workflow-panel.app-window .answer-card>p{font-size:11px}
+  #workflow-panel.app-window .answer-view-tabs{padding:0 13px;margin:0 -13px 17px}
+  #workflow-panel.app-window .citation-card{padding:10px;gap:8px}
+  #workflow-panel.app-window .citation-card strong{font-size:10px}
+  #workflow-panel.app-window .citation-card>div>span{font-size:8px}
+  #workflow-panel.app-window .demo-prompt{margin:0 15px 15px}
+  #workflow-panel.app-window #demo-prompt-text{font-size:10px}
+  #workflow-panel.app-window .prompt-run{font-size:6px}
+  #workflow-panel.app-window .demo-bottom{font-size:6px;padding:12px 15px}
+  #workflow-panel.app-window .demo-timeline{margin:0 15px}
+}
+@media(max-width:760px){
+  #workflow-panel.app-window{border-radius:11px}
+  #workflow-panel.app-window .app-workspace{gap:6px}
+  #workflow-panel.app-window .app-workspace strong{font-size:12px}
+  #workflow-panel.app-window .app-divider{margin:0 1px}
+  #workflow-panel.app-window #demo-system-label{font-size:8px}
+  #workflow-panel.app-window .demo-controls button{width:30px;height:30px;min-width:30px}
+  #workflow-panel.app-window .scene-app{display:none}
+  #workflow-panel.app-window .scene-heading{margin-bottom:20px}
+  #workflow-panel.app-window .chat-bubble{font-size:11px;line-height:1.65}
+  #workflow-panel.app-window .conversation-contact>div>span{font-size:8px}
+  #workflow-panel.app-window .conversation-contact strong{font-size:11px}
+  #workflow-panel.app-window .contact-time{font-size:6px;max-width:45px;text-align:right;line-height:1.6}
+  #workflow-panel.app-window .conversation-outcome{padding:10px;gap:7px}
+  #workflow-panel.app-window .conversation-outcome strong{font-size:9px;line-height:1.6}
+  #workflow-panel.app-window .conversation-outcome>div>span{font-size:7px;line-height:1.6}
+  #workflow-panel.app-window .outcome-check{width:22px;height:22px;flex-shrink:0}
+  #workflow-panel.app-window .scene-caption{font-size:7px;line-height:1.6}
+  #workflow-panel.app-window .reactivation-table>div{grid-template-columns:1.25fr .9fr .7fr;font-size:8px;padding:10px 7px}
+  #workflow-panel.app-window .reactivation-table .crm-table-head{font-size:6px;padding:10px 7px}
+  #workflow-panel.app-window .reactivation-table>div>span:first-child{gap:5px}
+  #workflow-panel.app-window .reactivation-table>div>span:nth-child(2){font-size:7px}
+  #workflow-panel.app-window .reactivation-table .avatar{height:18px;width:18px;font-size:5px}
+  #workflow-panel.app-window .crm-status{font-size:6px;padding:4px}
+  #workflow-panel.app-window .status-changing em{inset:4px}
+  #workflow-panel.app-window .reactivation-message .ai-signature{font-size:8px}
+  #workflow-panel.app-window .app-message-recipient{font-size:6px}
+  #workflow-panel.app-window .reconnect-reply{font-size:9px}
+  #workflow-panel.app-window .answer-search{font-size:10px;line-height:1.6;padding:12px}
+  #workflow-panel.app-window .answer-card>p{font-size:11px;line-height:1.8}
+  #workflow-panel.app-window .citation-card>div>span{font-size:7px}
+  #workflow-panel.app-window .aeo-process{font-size:7px;gap:7px;flex-wrap:wrap}
+  #workflow-panel.app-window .demo-prompt{gap:7px;padding:12px 9px;min-height:44px}
+  #workflow-panel.app-window #demo-prompt-text{font-size:9px}
+  #workflow-panel.app-window .prompt-run{display:none}
+  #workflow-panel.app-window .demo-bottom{font-size:5px;gap:7px;line-height:1.7}
+}
