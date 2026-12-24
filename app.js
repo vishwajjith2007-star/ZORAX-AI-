@@ -89,7 +89,7 @@ $$('dialog').forEach(dialog => dialog.addEventListener('click', event => {
 $('#brief-form').addEventListener('submit', event => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
-  const brief = `ZORAX AI — PROJECT BRIEF\n\nName: ${String(data.get('name')).trim()}\nWork email: ${String(data.get('email')).trim()}\nFocus: ${data.get('goal')}\n\nContext\n${String(data.get('context')).trim()}\n\nNext step: Share this brief with Zorax AI at https://www.instagram.com/zorax.ai_/\nThis brief was created locally. It has not been submitted and no meeting has been booked.\n`;
+  const brief = `ZORAX AI — PROJECT BRIEF\n\nName: ${String(data.get('name')).trim()}\nWork email: ${String(data.get('email')).trim()}\nFocus: ${data.get('goal')}\n\nContext\n${String(data.get('context')).trim()}\n\nNext step: Share this brief with Zorax AI by email (elodie@zoraxai.com) or Instagram (https://www.instagram.com/zorax.ai_/).\nThis brief was created locally. It has not been submitted and no meeting has been booked.\n`;
   if (briefUrl) URL.revokeObjectURL(briefUrl);
   briefUrl = URL.createObjectURL(new Blob([brief], { type: 'text/plain;charset=utf-8' }));
   $('#download-brief').href = briefUrl;
