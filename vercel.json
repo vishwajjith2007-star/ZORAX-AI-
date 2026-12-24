@@ -1,0 +1,154 @@
+{
+  "headers": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "zoraxai.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
+    },
+    {
+      "source": "/mortgage-brokers/",
+      "has": [
+        {
+          "type": "host",
+          "value": "zoraxai.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
+    },
+    {
+      "source": "/speed-to-lead/",
+      "has": [
+        {
+          "type": "host",
+          "value": "zoraxai.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
+    },
+    {
+      "source": "/lead-reactivation/",
+      "has": [
+        {
+          "type": "host",
+          "value": "zoraxai.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
+    },
+    {
+      "source": "/ai-appointment-setter/",
+      "has": [
+        {
+          "type": "host",
+          "value": "zoraxai.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
+    },
+    {
+      "source": "/lead-qualification/",
+      "has": [
+        {
+          "type": "host",
+          "value": "zoraxai.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
+    },
+    {
+      "source": "/blog/",
+      "has": [
+        {
+          "type": "host",
+          "value": "zoraxai.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
+    },
+    {
+      "source": "/blog/mortgage-lead-response-time/",
+      "has": [
+        {
+          "type": "host",
+          "value": "zoraxai.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
+    },
+    {
+      "source": "/blog/facebook-mortgage-leads/",
+      "has": [
+        {
+          "type": "host",
+          "value": "zoraxai.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
+    },
+    {
+      "source": "/blog/after-hours-mortgage-leads/",
+      "has": [
+        {
+          "type": "host",
+          "value": "zoraxai.com"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "index, follow"
+        }
+      ]
+    }
+  ]
+}
