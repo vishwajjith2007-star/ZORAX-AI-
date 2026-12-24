@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to measure mortgage lead response time | Zorax AI</title>
-<meta name="description" content="Find where borrowers wait between a form submission and your first useful reply. Use five timestamps, a worked example and a weekly scorecard.">
+<title>Mortgage Lead Response Time Calculator &amp; Speed to Lead Guide | Zorax AI</title>
+<meta name="description" content="Measure speed to lead from form submission to first reply. Use the free calculator, CRM audit examples and Google Sheets formulas to find delays.">
 <link rel="canonical" href="https://zoraxai.com/blog/mortgage-lead-response-time/">
 <link rel="icon" href="/brand-assets/zorax-ai-emblem-navy.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
@@ -14,7 +14,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "How to measure mortgage lead response time",
-  "description": "Find where borrowers wait between a form submission and your first useful reply. Use five timestamps, a worked example and a weekly scorecard.",
+  "description": "Measure speed to lead from form submission to first reply. Use the free calculator, CRM audit examples and Google Sheets formulas to find delays.",
   "author": {
     "@type": "Organization",
     "name": "Zorax AI",
@@ -29,8 +29,35 @@
   },
   "datePublished": "2026-12-24",
   "mainEntityOfPage": "https://zoraxai.com/blog/mortgage-lead-response-time/",
-  "articleSection": "Speed to lead"
+  "articleSection": "Speed to lead",
+  "inLanguage": "en-US"
 }</script>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Zorax AI",
+      "item": "https://zoraxai.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Mortgage guides",
+      "item": "https://zoraxai.com/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "How to measure mortgage lead response time",
+      "item": "https://zoraxai.com/blog/mortgage-lead-response-time/"
+    }
+  ]
+}</script>
+
+<script defer src="/blog/calculators.js"></script>
 </head>
 <body>
 <header><a class="brand" href="/"><img src="/brand-assets/zorax-ai-emblem-cream.svg" width="38" height="38" alt="">Zorax AI</a><a href="/mortgage-brokers/">Mortgage brokers ↗</a></header>
@@ -41,11 +68,12 @@
 <div class="byline">Zorax AI team · <time datetime="2026-12-24">December 24, 2026</time></div>
 <p>Imagine your CRM reports a 12-second response time, but a borrower says it took almost five minutes to hear from you. Both clocks could be right. Your CRM may have started counting when it received the lead, several minutes after the borrower hit Submit.</p>
 <p>To measure <strong>speed to lead</strong> from the borrower’s perspective, start at the original submission. Stop when the first useful message reaches the borrower. Keep the time to a live conversation as a separate measure.</p>
-<h2>Which messages count?</h2>
+<details class="contents"><summary>In this guide</summary><nav aria-label="Article sections"><a href="#which-messages-count">Which messages count?</a><a href="#follow-one-inquiry-through-five-timestamps">Follow one inquiry through five timestamps</a><a href="#what-is-a-good-speed-to-lead-target-for-a-mortgage-broker">What is a good speed to lead target for a mortgage broker?</a><a href="#speed-to-lead-calculator">Speed to lead calculator</a><a href="#compare-the-median-with-the-longest-waits">Compare the median with the longest waits</a><a href="#build-a-weekly-scorecard">Build a weekly scorecard</a><a href="#decide-what-to-change-first">Decide what to change first</a><a href="#how-to-check-whether-faster-replies-lead-to-more-calls">How to check whether faster replies lead to more calls</a><a href="#what-if-the-crm-has-no-delivery-timestamp">What if the CRM has no delivery timestamp?</a></nav></details>
+<h2 id="which-messages-count">Which messages count?</h2>
 <p>“Thanks, we received your request” tells someone the form worked. Track that as a receipt. A useful reply answers the inquiry or asks a question that moves it forward. For a borrower who already selected “purchase,” try this instead.</p>
 <blockquote>Hi Maya, I’m Cedar’s automated assistant. Thanks for asking about buying a home. Are you already looking at a specific property, or just getting started?</blockquote>
 <p>Use that same definition across your team. Otherwise one officer may count automatic receipts while another counts only answered calls.</p>
-<h2>Follow one inquiry through five timestamps</h2>
+<h2 id="follow-one-inquiry-through-five-timestamps">Follow one inquiry through five timestamps</h2>
 <p>Here’s a fictional test run. All times use the same time zone and come from the same lead record.</p>
 <table><thead><tr><th>Event</th><th>Time</th><th>Elapsed</th></tr></thead>
 <tbody><tr><td>Form submitted</td><td>10:00:00</td><td>0 sec</td></tr>
@@ -55,13 +83,39 @@
 <tr><td>Delivery reported</td><td>10:04:47</td><td>4 min 47 sec</td></tr></tbody></table>
 <p>The CRM took 12 seconds to send a message once the record arrived. The borrower waited 287 seconds for delivery. Of those, 270 passed before the CRM even had the lead. Check the connection between your form and CRM first.</p>
 <p>If your messaging provider only records when a message was sent, label the result “time to send.” A delivery receipt also tells you nothing about when the borrower read the message.</p>
-<h2>Build a weekly scorecard</h2>
+<h2 id="what-is-a-good-speed-to-lead-target-for-a-mortgage-broker">What is a good speed to lead target for a mortgage broker?</h2>
+<p>Pick a service promise your team can measure. For an online request that qualifies for an immediate text, try a 45-second target for the first useful message. For a borrower who asks to speak with a loan officer, set a separate target for the first personal call. A text alone cannot satisfy a callback request.</p>
+<p>Start with last week’s records. Put each inquiry in one of three groups before you calculate a percentage.</p>
+<ul><li><strong>Ready for an immediate reply.</strong> The prospect chose an available channel, the contact information works and your team can respond now. Use these records to test the 45-second target.</li>
+<li><strong>Reply requested later.</strong> Someone asks at noon for a call at 4 PM. Measure whether your team called in the promised window. A four-hour wait here can be exactly what the borrower wanted.</li>
+<li><strong>Needs review.</strong> The number is incomplete, the request is a duplicate or the channel preference is unclear. Keep a separate count and an owner for follow-up. A rising review count can hide a form problem.</li></ul>
+<p>Report the size of each group beside the score. If a new rule sends twice as many requests to review, the immediate-response percentage can improve while more borrowers wait.</p>
+<div class="tool" data-calc="response" hidden>
+<h2 id="speed-to-lead-calculator">Speed to lead calculator</h2><p>Enter seconds for each stage, using one inquiry. The total measures time to reported delivery.</p>
+<form><label>Form to CRM<input type="number" min="0" max="31536000" step="1" value="270" required></label><label>CRM to assignment<input type="number" min="0" max="31536000" step="1" value="5" required></label><label>Assignment to send<input type="number" min="0" max="31536000" step="1" value="7" required></label><label>Send to delivery<input type="number" min="0" max="31536000" step="1" value="5" required></label><output aria-live="polite"></output><button type="reset">Reset example</button></form></div>
+<h2 id="compare-the-median-with-the-longest-waits">Compare the median with the longest waits</h2>
+<p>Suppose the last ten website inquiries received a reply in 9, 12, 14, 18, 19, 21, 23, 30, 120 and 540 seconds. The median was 20 seconds. Eight people met the 45-second target. One waited nine minutes. If you checked only the median, you might never open the two slow records.</p>
+<p>Suppose both of those leads arrived while an officer was out of the office. Look up the time of the assignment and the first time anyone opened the conversation. If the CRM assigned them immediately and nobody opened them for several minutes, test a backup owner. If the contacts appeared in the CRM late, focus on the form connection.</p>
+<h2 id="build-a-weekly-scorecard">Build a weekly scorecard</h2>
 <p>Export one row per unique inquiry. In Google Sheets, put the full submission date and time in A and the first useful delivery date and time in B. In C2, use this formula to calculate elapsed seconds.</p>
 <pre><code>=IF(OR(A2="",B2="",B2&lt;A2),"",ROUND((B2-A2)*86400,0))</code></pre>
 <p>Fill down and format column C as a number. Review blank results separately for missing replies or bad timestamps. Use <code>=MEDIAN(C2:C)</code> for a typical wait and <code>=PERCENTILE(C2:C,0.9)</code> to see how long the slower cases take.</p>
 <p>For a 45-second target, divide the number of eligible inquiries with a useful reply within 45 seconds by <em>all</em> eligible inquiries, including the unanswered ones. If 14 out of 20 met the target, that’s 70%, even if three never received a reply.</p>
-<h2>Decide what to change first</h2>
+<h2 id="decide-what-to-change-first">Decide what to change first</h2>
 <p>Separate business hours from evenings and weekends. If delivery is fast but conversations stall, review the first question. If replies arrive but nobody books, inspect the calendar handoff. Track attended calls alongside response speed so you can see whether the change helped borrowers reach an officer.</p>
+<h2 id="how-to-check-whether-faster-replies-lead-to-more-calls">How to check whether faster replies lead to more calls</h2>
+<p>Track a single source for two comparable weeks. Give both groups the same amount of time to book and attend. For instance, count calls held within seven days of each submission and wait until the newest inquiry has had its full seven days. Here’s an example with fictional results.</p>
+<table><thead><tr><th>Website inquiries</th><th>Week A</th><th>Week B</th></tr></thead><tbody>
+<tr><td>Eligible inquiries</td><td>50</td><td>50</td></tr>
+<tr><td>Replies delivered within 45 seconds</td><td>30</td><td>42</td></tr>
+<tr><td>Borrowers who replied</td><td>18</td><td>19</td></tr>
+<tr><td>Calls booked</td><td>10</td><td>12</td></tr>
+<tr><td>Calls held</td><td>8</td><td>8</td></tr></tbody></table>
+<p>On-time delivery rose from 60% to 84%. The share of leads who actually spoke to an officer stayed at 16%. The next question is what happened to the four missed appointments in Week B. Check how far ahead people booked, whether the invite showed the right time zone and whether they had a simple way to reschedule.</p>
+<p>Another possibility is that the newer week had more early-stage buyers. Compare purchase and refinance inquiries separately before attributing a difference to automation. A short comparison is a way to spot questions worth investigating.</p>
+<h2 id="what-if-the-crm-has-no-delivery-timestamp">What if the CRM has no delivery timestamp?</h2>
+<p>Start with the time your messaging provider accepted the send. In a separate column, record the last status you can verify. When a test message fails, keep that row in the weekly review and look up the failure reason. Never record a missing delivery as zero seconds.</p>
+<p>If the CRM stores only the most recent activity, add a field for the first useful response and write to it once. Test it by replying twice to the same inquiry. The second reply should update the conversation history while preserving the original response time.</p>
 <p>Explore the <a href="/speed-to-lead/">speed to lead workflow</a> or follow the <a href="/blog/facebook-mortgage-leads/">Facebook lead test</a> to isolate a slow form connection.</p>
 <div class="next"><div class="eyebrow">Read next</div><a href="/blog/facebook-mortgage-leads/">Facebook mortgage leads going quiet? Test the handoff first →</a></div>
 </article></main>
