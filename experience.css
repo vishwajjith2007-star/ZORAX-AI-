@@ -47,7 +47,7 @@
   font:400 19px/1.5 'Inter Tight',Arial,sans-serif;
   color:#becadd;
 }
-.reach {display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.reach {display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .reach a {
   display:flex;
   align-items:center;
