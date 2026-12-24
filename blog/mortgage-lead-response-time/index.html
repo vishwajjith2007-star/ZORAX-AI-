@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to measure mortgage lead response time | Zorax AI</title>
+<meta name="description" content="Find where borrowers wait between a form submission and your first useful reply. Use five timestamps, a worked example and a weekly scorecard.">
+<link rel="canonical" href="https://zoraxai.com/blog/mortgage-lead-response-time/">
+<link rel="icon" href="/brand-assets/zorax-ai-emblem-navy.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="/services.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "How to measure mortgage lead response time",
+  "description": "Find where borrowers wait between a form submission and your first useful reply. Use five timestamps, a worked example and a weekly scorecard.",
+  "author": {
+    "@type": "Organization",
+    "name": "Zorax AI",
+    "url": "https://zoraxai.com/",
+    "@id": "https://zoraxai.com/#organization"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Zorax AI",
+    "url": "https://zoraxai.com/",
+    "@id": "https://zoraxai.com/#organization"
+  },
+  "datePublished": "2026-12-24",
+  "mainEntityOfPage": "https://zoraxai.com/blog/mortgage-lead-response-time/",
+  "articleSection": "Speed to lead"
+}</script>
+</head>
+<body>
+<header><a class="brand" href="/"><img src="/brand-assets/zorax-ai-emblem-cream.svg" width="38" height="38" alt="">Zorax AI</a><a href="/mortgage-brokers/">Mortgage brokers ↗</a></header>
+<main><article>
+<a class="back" href="/blog/">← All guides</a>
+<div class="eyebrow">Speed to lead</div>
+<h1>How to measure mortgage lead response time</h1>
+<div class="byline">Zorax AI team · <time datetime="2026-12-24">December 24, 2026</time></div>
+<p>Imagine your CRM reports a 12-second response time, but a borrower says it took almost five minutes to hear from you. Both clocks could be right. Your CRM may have started counting when it received the lead, several minutes after the borrower hit Submit.</p>
+<p>To measure <strong>speed to lead</strong> from the borrower’s perspective, start at the original submission. Stop when the first useful message reaches the borrower. Keep the time to a live conversation as a separate measure.</p>
+<h2>Which messages count?</h2>
+<p>“Thanks, we received your request” tells someone the form worked. Track that as a receipt. A useful reply answers the inquiry or asks a question that moves it forward. For a borrower who already selected “purchase,” try this instead.</p>
+<blockquote>Hi Maya, I’m Cedar’s automated assistant. Thanks for asking about buying a home. Are you already looking at a specific property, or just getting started?</blockquote>
+<p>Use that same definition across your team. Otherwise one officer may count automatic receipts while another counts only answered calls.</p>
+<h2>Follow one inquiry through five timestamps</h2>
+<p>Here’s a fictional test run. All times use the same time zone and come from the same lead record.</p>
+<table><thead><tr><th>Event</th><th>Time</th><th>Elapsed</th></tr></thead>
+<tbody><tr><td>Form submitted</td><td>10:00:00</td><td>0 sec</td></tr>
+<tr><td>CRM receives lead</td><td>10:04:30</td><td>4 min 30 sec</td></tr>
+<tr><td>Officer assigned</td><td>10:04:35</td><td>4 min 35 sec</td></tr>
+<tr><td>First question sent</td><td>10:04:42</td><td>4 min 42 sec</td></tr>
+<tr><td>Delivery reported</td><td>10:04:47</td><td>4 min 47 sec</td></tr></tbody></table>
+<p>The CRM took 12 seconds to send a message once the record arrived. The borrower waited 287 seconds for delivery. Of those, 270 passed before the CRM even had the lead. Check the connection between your form and CRM first.</p>
+<p>If your messaging provider only records when a message was sent, label the result “time to send.” A delivery receipt also tells you nothing about when the borrower read the message.</p>
+<h2>Build a weekly scorecard</h2>
+<p>Export one row per unique inquiry. In Google Sheets, put the full submission date and time in A and the first useful delivery date and time in B. In C2, use this formula to calculate elapsed seconds.</p>
+<pre><code>=IF(OR(A2="",B2="",B2&lt;A2),"",ROUND((B2-A2)*86400,0))</code></pre>
+<p>Fill down and format column C as a number. Review blank results separately for missing replies or bad timestamps. Use <code>=MEDIAN(C2:C)</code> for a typical wait and <code>=PERCENTILE(C2:C,0.9)</code> to see how long the slower cases take.</p>
+<p>For a 45-second target, divide the number of eligible inquiries with a useful reply within 45 seconds by <em>all</em> eligible inquiries, including the unanswered ones. If 14 out of 20 met the target, that’s 70%, even if three never received a reply.</p>
+<h2>Decide what to change first</h2>
+<p>Separate business hours from evenings and weekends. If delivery is fast but conversations stall, review the first question. If replies arrive but nobody books, inspect the calendar handoff. Track attended calls alongside response speed so you can see whether the change helped borrowers reach an officer.</p>
+<p>Explore the <a href="/speed-to-lead/">speed to lead workflow</a> or follow the <a href="/blog/facebook-mortgage-leads/">Facebook lead test</a> to isolate a slow form connection.</p>
+<div class="next"><div class="eyebrow">Read next</div><a href="/blog/facebook-mortgage-leads/">Facebook mortgage leads going quiet? Test the handoff first →</a></div>
+</article></main>
+<footer><nav aria-label="Explore Zorax"><a href="/">Home</a><a href="/blog/">Blog</a><a href="/speed-to-lead/">Speed to lead</a><a href="/lead-qualification/">Lead qualification</a><a href="/ai-appointment-setter/">Appointment booking</a><a href="/lead-reactivation/">Lead reactivation</a></nav></footer>
+</body></html>
