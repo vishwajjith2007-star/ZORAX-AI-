@@ -82,9 +82,8 @@
       <div class="hero-actions"><a class="cta" href="#contact">Request a demo <span>↗</span></a><a href="#workflow">How it works ↓</a></div>
     </div>
     <figure class="player" aria-label="Sample conversation with Sam">
-      <div class="signal" aria-hidden="true"></div>
-      <figcaption><img width="28" height="28" src="/assets/apps/facebook.webp" alt=""><div>Sample conversation<strong>Facebook ad · Home purchase</strong></div>
-        <button class="play" type="button" hidden>Pause</button></figcaption>
+      <canvas class="voice" width="940" height="360" aria-hidden="true"></canvas>
+      <figcaption><img width="28" height="28" src="/assets/apps/facebook.webp" alt=""><div>Demo<strong>Facebook ad · Home purchase</strong></div></figcaption>
       <div class="screen"><div class="messages"><p><span>Assistant</span>Hi Sam, this is Harbor’s automated assistant. Thanks for reaching out. Are you buying or refinancing?</p>
 <p><span>Sam</span>Buying my first place.</p>
 <p><span>Assistant</span>When are you hoping to move?</p>
@@ -92,9 +91,13 @@
 <p><span>Assistant</span>Alex has 10 AM or 2 PM Eastern on Friday. Which works?</p>
 <p><span>Sam</span>2 PM please.</p>
 <p><span>Assistant</span>Booked for Friday at 2 PM Eastern with Alex.</p></div>
-      </div>
       <div class="result"><strong>Loan call booked</strong>Alex gets the call details, lead source and buying timeline.</div>
-    <div class="transport" hidden><button class="replay" type="button">↻ Replay</button><progress value="0" max="1" aria-label="Conversation progress"></progress><button class="transcript" type="button">Show all</button></div>
+      </div>
+      <div class="transport" hidden>
+        <button class="play" type="button" aria-label="Pause"></button>
+        <div class="chapters" role="group" aria-label="Choose an exchange"></div>
+        <button class="transcript" type="button" aria-expanded="false">Transcript</button>
+      </div>
     </figure>
   </section>
   <section id="workflow" class="workflow"><div class="eyebrow">How it works</div>

@@ -82,18 +82,21 @@
       <div class="hero-actions"><a class="cta" href="#contact">Request a demo <span>↗</span></a><a href="#workflow">How it works ↓</a></div>
     </div>
     <figure class="player" aria-label="Sample conversation with Jo">
-      <div class="signal" aria-hidden="true"></div>
-      <figcaption><img width="28" height="28" src="/assets/apps/typeform.webp" alt=""><div>Sample conversation<strong>Website · Quote request</strong></div>
-        <button class="play" type="button" hidden>Pause</button></figcaption>
+      <canvas class="voice" width="940" height="360" aria-hidden="true"></canvas>
+      <figcaption><img width="28" height="28" src="/assets/apps/typeform.webp" alt=""><div>Demo<strong>Website · Quote request</strong></div></figcaption>
       <div class="screen"><div class="messages"><p><span>Assistant</span>Hi Jo, I’m Northside’s automated assistant. Thanks for requesting a quote. What needs fixing?</p>
 <p><span>Jo</span>A leak near the kitchen window.</p>
 <p><span>Assistant</span>What ZIP code is the property in?</p>
 <p><span>Jo</span>60614.</p>
 <p><span>Assistant</span>Our Chicago team covers that area. Would you prefer a morning or afternoon call?</p>
 <p><span>Jo</span>Morning.</p></div>
-      </div>
       <div class="result"><strong>Callback requested</strong>The Chicago team receives the repair details and callback preference.</div>
-    <div class="transport" hidden><button class="replay" type="button">↻ Replay</button><progress value="0" max="1" aria-label="Conversation progress"></progress><button class="transcript" type="button">Show all</button></div>
+      </div>
+      <div class="transport" hidden>
+        <button class="play" type="button" aria-label="Pause"></button>
+        <div class="chapters" role="group" aria-label="Choose an exchange"></div>
+        <button class="transcript" type="button" aria-expanded="false">Transcript</button>
+      </div>
     </figure>
   </section>
   <section id="workflow" class="workflow"><div class="eyebrow">How it works</div>

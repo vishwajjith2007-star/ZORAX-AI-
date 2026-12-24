@@ -38,14 +38,91 @@ article h3 {margin:32px 0 10px; line-height:1.3}
 article ul {padding-left:1.2em}
 article .contents {border-block:1px solid var(--rule); margin:32px 0}
 .contents nav {display:grid; gap:12px; padding:16px 0}
-.tool {background:#15283b; padding:clamp(16px,4vw,32px); margin:40px 0; border-radius:18px}
-.tool h2 {margin:0}
-.tool form {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:16px}
-.tool label {font-size:16px; display:flex; flex-direction:column; justify-content:space-between; gap:6px; min-width:0}
-.tool input {width:100%; font:inherit; font-size:20px; background:#0d1726; color:var(--paper); padding:10px; border:1px solid #8394a8; border-radius:8px}
-.tool output {grid-column:1/-1; color:#a4e6d2; line-height:1.5; font-weight:500; overflow-wrap:anywhere}
-.tool button {justify-self:start; background:transparent; padding:8px 14px; border:1px solid #8394a8; color:var(--paper); font:inherit; font-size:16px; border-radius:24px; cursor:pointer}
-.tool button:hover {background:#23384c}
+.tool {
+  color-scheme:light;
+  background:linear-gradient(130deg,#fcfcf8,#e3ecef);
+  padding:clamp(20px,3vw,32px);
+  margin:52px 0;
+  border-radius:30px;
+  box-shadow:0 26px 55px #0003;
+  color:#102334;
+  line-height:1.3;
+}
+.tool h2 {margin:0;scroll-margin-top:65px}
+.tool p {font-size:17px;margin:12px 0 26px;line-height:1.5;color:#425563}
+.tool form {display:grid;grid-template-columns:1.05fr 1fr;gap:28px}
+.controls {display:flex;flex-direction:column;justify-content:center;gap:12px;min-width:0}
+.adjust {display:grid;grid-template-columns:1fr auto;align-items:center;gap:5px 10px}
+.tool label {font-size:16px;font-weight:500}
+.tool[data-calc=response] label:before,.legend span:before {
+  display:inline-block;content:"";margin-right:7px;width:9px;height:9px;
+  border-radius:50%;background:var(--accent);box-shadow:inset 0 0 0 1px #10233418;
+}
+.numeric {
+  display:flex;align-items:baseline;justify-content:flex-end;
+  gap:4px;font-size:12px;color:#466070;background:#fff;
+  border-radius:9px;border:1px solid #172e431c;padding:6px 10px;
+}
+.numeric:focus-within {outline:2px solid #336ac6}
+.numeric input {
+  font:500 16px/1.2 'Inter Tight',Arial,sans-serif;color:#122b40;
+  width:5ch;min-width:0;field-sizing:content;max-width:12ch;
+  text-align:right;border:none;outline:none;background:none;appearance:textfield;padding:0;
+}
+@supports(field-sizing:content){.numeric input {width:auto;min-width:3ch}}
+.numeric input::-webkit-inner-spin-button,.numeric input::-webkit-outer-spin-button {appearance:none;margin:0}
+.adjust input[type=range] {
+  --rail:linear-gradient(to right,#18344e var(--fill),#cdd9de var(--fill));
+  appearance:none;margin:0;cursor:pointer;grid-column:1/-1;
+  width:100%;min-width:0;height:24px;background:none;
+}
+.adjust input::-webkit-slider-runnable-track {border-radius:6px;height:5px;background:var(--rail)}
+.adjust input::-moz-range-track {border-radius:6px;height:5px;background:var(--rail)}
+.adjust input::-webkit-slider-thumb {
+  appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);
+  border:3px solid #18344e;margin-top:-6.5px;box-shadow:0 2px 5px #19354b29;
+  transition:transform .18s;
+}
+.adjust input::-moz-range-thumb {background:var(--accent);border:3px solid #18344e;border-radius:50%;width:12px;height:12px}
+.adjust input:active::-webkit-slider-thumb {transform:scale(1.25)}
+.tool button {
+  align-self:flex-start;background:none;padding:6px 0;
+  color:#234664;border:0;font:500 15px 'Inter Tight',Arial,sans-serif;cursor:pointer;
+}
+.tool button:before {content:"↺";display:inline-block;margin-right:7px;transition:transform .45s}
+.tool button:hover:before {transform:rotate(-180deg)}
+.tool button:hover {text-decoration:underline}
+.tool output {
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;gap:14px;border-radius:22px;min-width:0;
+  background:radial-gradient(ellipse at 45% 15%,#234366,#0d1b2f 80%);
+  padding:20px 14px;color:white;font-size:15px;line-height:1.45;
+  font-variant-numeric:tabular-nums;
+}
+.dial {
+  width:min(100%,238px);aspect-ratio:1;position:relative;container-type:inline-size;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  border-radius:50%;background:radial-gradient(circle,#172f49 60%,#304960 61% 65%,transparent 66%);
+}
+.dial:before {
+  content:"";position:absolute;inset:12%;border-radius:50%;
+  background:repeating-conic-gradient(#b8cfe58a 0 1deg,transparent 1deg 6deg);
+  mask:radial-gradient(closest-side,transparent 93%,black 94%);
+}
+.dial svg {position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.dial circle {stroke-width:9;fill:none;transition:stroke-dasharray .36s,stroke-dashoffset .36s}
+.reading {font-size:40px;letter-spacing:-.055em;line-height:1.15;font-weight:500}
+.dial .unit {font-size:5.5cqi;color:#c6d6eb;margin-top:4px}
+.legend {display:flex;justify-content:center;flex-wrap:wrap;font-size:12px;gap:6px 10px;color:#d6e4f4}
+.legend:empty {display:none}
+.summary {max-width:28ch;text-wrap:balance}
+@media(max-width:740px){
+  .tool form {grid-template-columns:100%;gap:18px}
+  .tool output {order:-1;padding:15px;gap:9px}
+  .dial {width:min(90%,184px)}
+  .controls {gap:7px}
+  .tool label {font-size:15px}
+}
 article table {display:block; overflow-x:auto}
 article td,article th {padding-right:14px}
 article table td:last-child {white-space:normal}

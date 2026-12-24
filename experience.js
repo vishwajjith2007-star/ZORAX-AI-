@@ -44,84 +44,169 @@
 
   const player = document.querySelector('.player');
   if (!player) return;
-  const messages = player.querySelector('.messages');
-  const rows = Array.from(messages.children);
+
+  const screen = player.querySelector('.screen');
+  const messages = [...player.querySelectorAll('.messages p')];
   const result = player.querySelector('.result');
   const play = player.querySelector('.play');
-  const replay = player.querySelector('.replay');
   const transcript = player.querySelector('.transcript');
-  const progress = player.querySelector('progress');
-  const screen = player.querySelector('.screen');
-  messages.append(result);
-  let expanded = reduced.matches;
-  let shown = 0;
-  let paused = false;
-  let visible = false;
-  let timer;
-  let complete = false;
-  const pending = document.createElement('div');
-  pending.className = 'pending';
-  pending.setAttribute('aria-hidden', 'true');
-  pending.innerHTML = '<i></i><i></i><i></i>';
-  messages.after(pending);
-  player.querySelector('.transport').hidden = false;
-  progress.max = rows.length;
-
-  function schedule() {
-    clearTimeout(timer);
-    const waiting = !paused && visible && !document.hidden && !complete;
-    pending.hidden = !waiting;
-    play.textContent = complete ? 'Done' : paused ? 'Play' : 'Pause';
-    if (waiting) timer = setTimeout(() => render(shown + 1), 2600);
+  const chapters = player.querySelector('.chapters');
+  const scenes = [];
+  for (let i = 0; i < messages.length; i += 2) {
+    scenes.push(messages.slice(i, i + 2));
   }
+  if (scenes.at(-1).length === 2) scenes.push([]);
+  scenes.at(-1).push(result);
 
-  function render(count) {
-    const advancing = count === shown + 1;
-    const previousTop = messages.getBoundingClientRect().top;
-    shown = count;
-    complete = shown === rows.length;
-    rows.forEach((row, i) => row.hidden = i >= shown);
-    progress.value = shown;
-    player.classList.toggle('running', !expanded);
-    result.hidden = !complete;
-    play.hidden = false;
-    play.disabled = complete;
-    transcript.textContent = expanded ? 'Collapse' : 'Show all';
-    transcript.setAttribute('aria-expanded', String(expanded));
-    schedule();
-    if (!reduced.matches && !expanded) {
-      const offset = (previousTop - messages.getBoundingClientRect().top) / Number(root.style.getPropertyValue('--canvas-scale'));
-      if (offset > 0 && advancing) {
-        messages.animate([{transform:'translateY(' + offset + 'px)'},{transform:'translateY(0)'}],
-          {duration:440, easing:'cubic-bezier(.18,.78,.2,1)'});
+  const canvas = player.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  // A bundle of closed curves, with a moving waist and two rotating poles.
+  function draw(time) {
+    if (!ctx) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.translate(470, 180);
+    ctx.rotate(-.52 + Math.sin(time * .58) * .31);
+    ctx.globalCompositeOperation = 'lighter';
+    for (let line = 0; line < 48; line++) {
+      const phase = line / 47 * Math.PI;
+      ctx.beginPath();
+      for (let i = 0; i <= 108; i++) {
+        const a = i * Math.PI / 54;
+        const twist = .87 * Math.sin(2 * a + time) + .44 * Math.cos(time + phase);
+        const r = 118 + 12 * Math.sin(3 * a - time) + 8 * Math.cos(phase * 2 + time);
+        const x = r * Math.cos(a);
+        const y = r * Math.sin(a) * Math.cos(phase + twist);
+        ctx.lineTo(x, y);
       }
-      rows[shown - 1].animate([{opacity:0, transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:460});
-      if (complete) result.animate([{opacity:0},{opacity:1}],{duration:500});
+      ctx.closePath();
+      ctx.strokeStyle = line < 16 ? '#719bff92' : line < 32 ? '#74fffba0' : '#e3edff89';
+      ctx.lineWidth = 1.4;
+      ctx.stroke();
+    }
+    ctx.restore();
+    for (let i = 1; i <= 90; i++) {
+      const a = i * 2.4 + time * .09;
+      const x = 470 + (156 + i * 3) * Math.cos(a);
+      const y = 180 + (65 + i) * Math.sin(a);
+      ctx.fillStyle = 'rgba(200,239,255,' + (.38 + .3 * Math.sin(i + time * 2)) + ')';
+      ctx.beginPath();
+      ctx.arc(x, y, i % 9 === 0 ? 3 : 1.3, 0, Math.PI * 2);
+      ctx.fill();
     }
   }
 
+  let index = 0;
+  let expanded = false;
+  let paused = reduced.matches;
+  let finished = false;
+  let visible = false;
+  let frame;
+  let elapsed = 0;
+  let lastTick = 0;
+  let motionTime = 0;
+  let lastDraw = 0;
+  const buttons = scenes.map((scene, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.setAttribute('aria-label', i === scenes.length - 1 ? 'Show outcome' : 'Show exchange ' + (i + 1));
+    button.addEventListener('click', () => {
+      expanded = false;
+      paused = true;
+      show(i);
+    });
+    chapters.append(button);
+    return button;
+  });
+
+  function tick(now) {
+    const delta = Math.max(0, now - lastTick);
+    lastTick = now;
+    elapsed += delta;
+    motionTime += delta;
+    if (!reduced.matches && now - lastDraw >= 1000 / 60 - 1) {
+      lastDraw = now;
+      draw(motionTime / 1450);
+    }
+    const progress = Math.min(1, elapsed / 5400);
+    buttons[index].style.setProperty('--played', progress);
+    if (progress === 1) {
+      if (index < scenes.length - 1) {
+        show(index + 1);
+      } else {
+        finished = true;
+        sync();
+      }
+      return;
+    }
+    frame = requestAnimationFrame(tick);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    const action = finished ? 'Replay' : paused || expanded ? 'Play' : 'Pause';
+    play.setAttribute('aria-label', action);
+    play.title = action;
+    player.getAnimations({subtree:true}).forEach(animation => {
+      if (animation.playState === 'finished') return;
+      if (paused || document.hidden || !visible) animation.pause();
+      else animation.play();
+    });
+    if (visible && !paused && !finished && !expanded && !document.hidden) {
+      lastTick = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+
+  function show(next) {
+    index = next;
+    elapsed = 0;
+    finished = false;
+    screen.scrollTop = 0;
+    player.classList.toggle('expanded', expanded);
+    transcript.setAttribute('aria-expanded', String(expanded));
+    transcript.textContent = expanded ? 'Close' : 'Transcript';
+    scenes.forEach((scene, i) => {
+      buttons[i].setAttribute('aria-pressed', String(!expanded && i === index));
+      buttons[i].style.setProperty('--played', i < index || expanded ? 1 : 0);
+      scene.forEach((item, j) => {
+        item.getAnimations().forEach(animation => animation.cancel());
+        item.hidden = !expanded && i !== index;
+        if (item.hidden || paused || reduced.matches || expanded) return;
+        item.animate([
+          {opacity:0, transform:'translateY(22px) scale(.92)', filter:'blur(5px)'},
+          {opacity:1, transform:'translateY(0) scale(1)', filter:'blur(0)'}
+        ], {duration:620, delay:j * 1450, fill:'backwards', easing:'cubic-bezier(.18,.91,.23,1.12)'});
+      });
+    });
+    sync();
+  }
+
   play.addEventListener('click', () => {
-    paused = !paused;
-    schedule();
+    if (expanded || finished) {
+      expanded = paused = false;
+      show(0);
+    } else {
+      paused = !paused;
+      sync();
+    }
   });
   transcript.addEventListener('click', () => {
     expanded = !expanded;
-    render(rows.length);
+    paused = true;
+    show(index);
   });
-  replay.addEventListener('click', () => {
-    paused = false;
-    expanded = false;
-    render(1);
-  });
-  document.addEventListener('visibilitychange', schedule);
   reduced.addEventListener('change', () => {
-    expanded = reduced.matches;
-    render(rows.length);
+    paused = reduced.matches;
+    show(index);
   });
-  const observer = new IntersectionObserver(([entry]) => {
+  document.addEventListener('visibilitychange', sync);
+  new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    schedule();
-  });
-  observer.observe(screen);
-  render(expanded ? rows.length : Math.min(3, rows.length));
+    sync();
+  }, {threshold:.15}).observe(player);
+  player.querySelector('.transport').hidden = false;
+  player.classList.add('ready');
+  draw(0);
+  show(0);
 })();

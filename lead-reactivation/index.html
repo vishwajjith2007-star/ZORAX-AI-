@@ -82,16 +82,19 @@
       <div class="hero-actions"><a class="cta" href="#contact">Request a demo <span>↗</span></a><a href="#workflow">How it works ↓</a></div>
     </div>
     <figure class="player" aria-label="Sample conversation with Mia">
-      <div class="signal" aria-hidden="true"></div>
-      <figcaption><img width="28" height="28" src="/assets/apps/hubspot.webp" alt=""><div>Sample conversation<strong>CRM · Deferred consultation</strong></div>
-        <button class="play" type="button" hidden>Pause</button></figcaption>
+      <canvas class="voice" width="940" height="360" aria-hidden="true"></canvas>
+      <figcaption><img width="28" height="28" src="/assets/apps/hubspot.webp" alt=""><div>Demo<strong>CRM · Deferred consultation</strong></div></figcaption>
       <div class="screen"><div class="messages"><p><span>Assistant</span>Hi Mia, this is Oak Studio’s automated assistant. You asked us to check back in September about your remodel. Still planning it?</p>
 <p><span>Mia</span>Yes, but just the kitchen now.</p>
 <p><span>Assistant</span>Got it. Would you like to revisit the quote with Jordan?</p>
 <p><span>Mia</span>Yes, Thursday would be great.</p></div>
-      </div>
       <div class="result"><strong>Interest renewed</strong>Jordan gets a follow-up task with the revised scope.</div>
-    <div class="transport" hidden><button class="replay" type="button">↻ Replay</button><progress value="0" max="1" aria-label="Conversation progress"></progress><button class="transcript" type="button">Show all</button></div>
+      </div>
+      <div class="transport" hidden>
+        <button class="play" type="button" aria-label="Pause"></button>
+        <div class="chapters" role="group" aria-label="Choose an exchange"></div>
+        <button class="transcript" type="button" aria-expanded="false">Transcript</button>
+      </div>
     </figure>
   </section>
   <section id="workflow" class="workflow"><div class="eyebrow">How it works</div>
