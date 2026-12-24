@@ -157,7 +157,7 @@
   isolation:isolate;
   position:relative;
 }
-.player .voice {
+.player .scene {
   display:block;
   width:100%;
   background:radial-gradient(ellipse 43% 68% at center,#66fff63b,transparent 71%);
